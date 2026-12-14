@@ -21,11 +21,16 @@ function drawGrid(spacing, colour) {
     ctx.stroke();
     }
 
-// Resize Canvas to Fit screen size
+// Resize Canvas to fit canvas pixel to screen css pixel
 function resize() {
+    // 1. Get the device pixel ratio (e.g., 2 on Retina displays)
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = canvas.clientWidth * dpr;
-    canvas.height = canvas.clientHeight * dpr;
+    // 2. Get the rendered CSS size of the canvas
+    const rect = canvas.getBoundingClientRect();
+    // 3. Set the internal drawing buffer to match physical screen pixels
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    // 4. Scale the context so your drawing commands still use CSS pixel units
     ctx.scale(dpr, dpr);
     redraw();
 }
