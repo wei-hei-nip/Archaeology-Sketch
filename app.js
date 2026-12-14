@@ -2,6 +2,16 @@
 const canvas = document.getElementById('paper');
 const ctx = canvas.getContext('2d');
 
+// near the top of app.js
+let view = { x: 0, y: 0, scale: 1 };
+
+function toPaper(e) {
+    return {
+        x: (e.offsetX - view.x) / view.scale,
+        y: (e.offsetY - view.y) / view.scale,
+    };
+}
+
 // Draw Grid Lines
 function drawGrid(spacing, colour) {
     const width = canvas.clientWidth;
@@ -59,10 +69,13 @@ function drawSegment(a, b) {
 }
 
 function redraw(showGrid = true) {
-
     ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
-    if (showGrid){
+    ctx.save();
+    ctx.translate(view.x, view.y);
+    ctx.scale(view.scale, view.scale);
+
+    if (showGrid) {
         drawGrid(10, '#cfe6dc');
         drawGrid(50, '#5fa993');
     }
@@ -73,35 +86,40 @@ function redraw(showGrid = true) {
             drawSegment(stroke[i - 1], stroke[i]);
         }
     }
+    ctx.restore();
 }
 
-// Pointer event
+// Pointer Handler
 
 canvas.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary) return;
+    const cod = toPaper(e);
     canvas.setPointerCapture(e.pointerId);
 
     if (erasing) {
-        eraseAt(e.offsetX, e.offsetY);
+        eraseAt(cod.x, cod.y);
         return;
     }
 
-    current = [{ x: e.offsetX, y: e.offsetY }];
+    current = [{ x: cod.x, y: cod.y }];
     strokes.push(current);
-    drawDot(e.offsetX, e.offsetY);
+    redraw();
 });
 
 canvas.addEventListener('pointermove', (e) => {
     if (!e.isPrimary) return;
+    const cod = toPaper(e);
+
     if (erasing) {
-        if (e.buttons) eraseAt(e.offsetX, e.offsetY);   // only while pressed
+        if (e.buttons) eraseAt(cod.x, cod.y);   // only while pressed
         return;
     }
     if (!current) return;
     
-    const point = { x: e.offsetX, y: e.offsetY };
-    drawSegment(current[current.length - 1], point);
+    const point = { x: cod.x, y: cod.y };
     current.push(point);
+    
+    redraw()
 });
 
 function stopDrawing() {
