@@ -1,1 +1,2 @@
-Graph Paper Web App using Canvas API
+Web App For Archaeological Sketching using Canvas API
+WIP
