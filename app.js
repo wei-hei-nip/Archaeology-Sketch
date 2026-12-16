@@ -246,7 +246,15 @@ canvas.addEventListener('wheel', (e) => {
     zoomAt(e.offsetX, e.offsetY, factor);
 }, { passive: false });
 
+document.getElementById('zoom-in').addEventListener('click', (e) => {
+  zoomAt(canvas.clientWidth/2, canvas.clientHeight/2, 1.25);
+  redraw();
+});
 
+document.getElementById('zoom-out').addEventListener('click', (e) => {
+  zoomAt(canvas.clientWidth/2, canvas.clientHeight/2, 1/1.25);
+  redraw();
+});
 
 document.getElementById('zoom-reset').addEventListener('click', (e) => {
   view = { x: 0, y: 0, scale: 1};
