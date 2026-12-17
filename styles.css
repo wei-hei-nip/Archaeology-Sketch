@@ -39,3 +39,14 @@ canvas {
   color: #a32020;
 }
 
+.view {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}

@@ -1,5 +1,6 @@
 <!doctype html>
-    <head lang="en">
+<html lang="en">
+    <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Site graph paper</title>
@@ -11,13 +12,20 @@
         <button id="clear">Clear</button>
         <button id="erase">Erase</button>
         <button id="pan">Move</button>
+        <button id="origin">Origin</button>
+        <button id="origin-clear">Origin Clear</button>
         <button id="grid">Hide Grid</button>
         <button id="save-png">Save PNG</button>
 
         <button id="zoom-in">+</button>
         <button id="zoom-out">−</button>
         <button id="zoom-reset">Reset View</button>
-
+        </div>
+        <div class="view">
+            <button id="scale">1:10</button>
+            <span id="readout">distance: </span>
+            <span id="pointer-cod">pointer: </span>
+            <span id="origin-cod">origin: </span>
         </div>
         <canvas id="paper" width="500" height="500"></canvas>
         <script src="app.js"></script>
